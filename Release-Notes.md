@@ -1,0 +1,7 @@
+### [Version 1.0.0](https://www.npmjs.com/package/bali-document-repository/v/1.0.0)
+ * This is the initial release of this package. It contains the following classes that implement the _Bali Document Repository™_ API:
+   * **LocalRepository** - A local filesystem based implementation of the repository for local testing.
+   * **RemoteRepository** - A proxy to a remote RESTful web service implementation of the repository.
+   * **S3Repository** - An AWS S3 bucket based implementation of the repository accessible only with the right AWS credentials.
+
+
