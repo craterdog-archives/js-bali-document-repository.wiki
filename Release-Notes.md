@@ -1,3 +1,9 @@
+### [Version 1.0.2](https://www.npmjs.com/package/bali-document-repository/v/1.0.2)
+ * Updated the version of the dependency on the `bali-component-framework` to `1.12.3`.
+
+### [Version 1.0.1](https://www.npmjs.com/package/bali-document-repository/v/1.0.1)
+ * Updated the version of the dependency on the `bali-component-framework` to `1.12.2`.
+
 ### [Version 1.0.0](https://www.npmjs.com/package/bali-document-repository/v/1.0.0)
  * This is the initial release of this package. It contains the following classes that implement the _Bali Document Repository™_ API:
    * **LocalRepository** - A local filesystem based implementation of the repository for local testing.
