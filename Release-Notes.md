@@ -1,3 +1,6 @@
+### [Version 1.0.3](https://www.npmjs.com/package/bali-document-repository/v/1.0.3)
+ * Updated package dependencies and release version to `1.0.3`.
+
 ### [Version 1.0.2](https://www.npmjs.com/package/bali-document-repository/v/1.0.2)
  * Updated the version of the dependency on the `bali-component-framework` to `1.12.3`.
 
