@@ -1,3 +1,6 @@
+### [Version 1.1.0](https://www.npmjs.com/package/bali-document-repository/v/1.1.0)
+ * Changed the S3 configuration to be a parameter that is passed into the constructor for the `repository.S3Repository` module.
+
 ### [Version 1.0.3](https://www.npmjs.com/package/bali-document-repository/v/1.0.3)
  * Updated package dependencies and release version to `1.0.3`.
 
