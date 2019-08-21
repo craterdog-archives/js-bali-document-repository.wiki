@@ -1,3 +1,6 @@
+### [Version 1.2.0](https://www.npmjs.com/package/bali-document-repository/v/1.2.0)
+ * Changed `accountId` to `accountTag` since it does not contain a version number.
+
 ### [Version 1.1.0](https://www.npmjs.com/package/bali-document-repository/v/1.1.0)
  * Changed the S3 configuration to be a parameter that is passed into the constructor for the `repository.S3Repository` module.
 
