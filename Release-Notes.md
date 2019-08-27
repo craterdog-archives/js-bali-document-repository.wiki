@@ -1,3 +1,6 @@
+### [Version 1.2.1](https://www.npmjs.com/package/bali-document-repository/v/1.2.1)
+ * Updated the dependencies to the latest versions of `bali-component-framework` and `bali-digital-notary`.
+
 ### [Version 1.2.0](https://www.npmjs.com/package/bali-document-repository/v/1.2.0)
  * Changed `accountId` to `accountTag` since it does not contain a version number.
 
