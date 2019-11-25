@@ -8,7 +8,7 @@ documents that have been notarized using the
 
 ![Pyramid](docs/images/BaliPyramid.png)
 
-This project also provides the following classes that implement the API:
+This project also provides the following repository classes that implement the API:
  * _CachedRepository_ - A memory based version of the repository that can be placed in front of any
  of the other repositories to speed them up.
  * _LocalRepository_ - A local filesystem based repository that can be used for local testing.
