@@ -9,12 +9,12 @@ documents that have been notarized using the
 ![Pyramid](docs/images/BaliPyramid.png)
 
 This project also provides the following repository classes that implement the API:
- * _CachedRepository_ - A memory based version of the repository that can be placed in front of any
+ * `CachedRepository` - A memory based version of the repository that can be placed in front of any
  of the other repositories to speed them up.
- * _LocalRepository_ - A local filesystem based repository that can be used for local testing.
- * _RemoteRepository_ - A proxy to a remote repository that is accessed as a web service.
- * _S3Repository_ - An AWS S3 bucket based repository located in the Amazon cloud.
- * _ValidatedRepository_ - A memory based version of the repository that validates the notary seals
+ * `LocalRepository` - A local filesystem based repository that can be used for local testing.
+ * `RemoteRepository` - A proxy to a remote repository that is accessed as a web service.
+ * `S3Repository` - An AWS S3 bucket based repository located in the Amazon cloud.
+ * `ValidatedRepository` - A memory based version of the repository that validates the notary seals
  on the documents prior to storing them in one of the other repositories.
 
 Version 2 is the first stable version of the document repository and is ready for general use.
@@ -28,36 +28,35 @@ To whet your appetite, here is a short example of a notarized document that coul
 Bali Document Repository™.
 ```
 [
-    $transactionId: #LYZ6PJ9GBABSF18MQMBSJDV7KAPV4MS7
-    $timestamp: <2017-12-30T17:38:35.726>(
-        $city: "Madrid"
-        $country: "Spain"
+    $document: [
+        $timestamp: <2019-11-25T20:36:36.124>
+        $consumer: "Derk Norton"
+        $merchant: <https://www.starbucks.com/>
+        $amount: 4.95
+    ](
+        $type: /starbucks/types/Transaction/v2.3
+        $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+        $version: v1
+        $permissions: /bali/permissions/Public/v1
+        $previous: none
     )
-    $consumer: [
-        $accountId: #SFNYCS6WTNCAVQ43DDS9HQJQX2A1XAPZ
-        $email: <mailto:jane.smith@gmail.com>
-    ]
-    $merchant: [
-        $accountId: #GYR0D0N7D7RGLAMM50TA7YYP9TRCYFF0
-        $name: "Cool Deals R Us"
-    ]
-    $items: [
-        [
-            $name: "Hover Board"
-            $version: v2.65
-            $quantity: 1
-            $price: 142($currency: $USD)
-        ]
-        [
-            $name: "Hover Battery Packs"
-            $version: v15.3.7
-            $quantity: 2
-            $price: 16($currency: $USD)
-        ]
-    ]
-    $tax: 10.77($currency: $EUR)
-    $total: 184.77($currency: $EUR)
-]($type: /acme/accounting/Transaction/v3.4)
+    $protocol: v2
+    $timestamp: <2019-11-25T20:36:36.127>
+    $certificate: [
+        $protocol: v2
+        $timestamp: <2019-11-25T20:36:36.119>
+        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+        $version: v1
+        $digest: '
+            MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
+            N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
+        '
+    ]($type: /bali/notary/Citation/v1)
+    $signature: '
+        Z5Y6Z2D608KT4R4MV39KTTH5VFKKLFLKMFJ0NQGRWB567HA0DSNTAA0LGP4C
+        PXRTBBDS379JBVRHBP00V2XFG3MQ71DS38F2KY0X42R
+    '
+]($type: /bali/notary/Document/v1)
 ```
 
 The document itself is fairly straight forward. It captures the transaction information associated
