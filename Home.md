@@ -1,9 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
 ### Welcome
-You have arrived at version 2 of the _Bali Document Repository™_ project.  The _Bali Document
-Repository™_ project defines an API that can be used to store documents that were notarized using
-the [_Bali Digital Notary™_](https://github.com/craterdog-bali/js-bali-digital-notary/wiki).
+You have arrived at version 2 of the _Bali Document Repository™_ project.  This project
+defines an API that can be used to store, in the Bali Nebula™ cloud-based operating system,
+documents that have been notarized using the
+[_Bali Digital Notary™_](https://github.com/craterdog-bali/js-bali-digital-notary/wiki).
 
 ![Pyramid](docs/images/BaliPyramid.png)
 
@@ -19,7 +20,8 @@ This project also provides the following classes that implement the API:
 Version 2 is the first stable version of the document repository and is ready for general use.
 There are likely some bugs remaining in the code so watch for _minor releases_ which fix bugs and
 add functionality, and for _emergency bug patches_. Minor releases (e.g. `v2.x`) and emergency bug
-patches (e.g. `v2.x.y`) should **never break** the public interface for the digital notary library.
+patches (e.g. `v2.x.y`) should **never break** the public interface for the document repository
+library.
 
 ### An Example Notarized Document
 To whet your appetite, here is a short example of a notarized document that could be stored in the
