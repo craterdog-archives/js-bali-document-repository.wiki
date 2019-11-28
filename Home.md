@@ -28,7 +28,7 @@ To whet your appetite, here is a short example of a notarized document that coul
 Bali Document Repository™.
 ```
 [
-    $document: [
+    $content: [
         $timestamp: <2019-11-25T20:36:36.124>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
