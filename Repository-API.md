@@ -45,10 +45,11 @@ in the repository.
 repository. If the compiled type does not exist, an exception is thrown.
  * **`createType`** - This function creates the specified compiled type in the repository. If the
  compiled type already exists an exception is thrown.
- * **`queueMessage`** - This function adds the specified message to the specified queue. If the
- queue does not exist it is created. If this function is called multiple times, multiple copies
- of the message will be added to the queue.
- * **`dequeueMessage`** - This function removes a random message from the specified queue and returns
- it to the calling program. If the queue is empty or does not exist, nothing is returned.
+ * **`queueMessage`** - This function adds the specified message to the specified queue in the
+repository. If the queue does not exist it is created. If this function is called multiple times,
+multiple copies of the message will be added to the queue.
+ * **`dequeueMessage`** - This function removes a random message from the specified queue in the
+repository and returns it to the calling program. If the queue is empty or does not exist, then
+nothing is returned.
 
 
