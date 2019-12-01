@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.1.3](https://www.npmjs.com/package/bali-digital-notary/v/2.1.3)
+ * Fixed semantic issues with the HTTP methods for the queue operations.
+
 ### [Version 2.1.2](https://www.npmjs.com/package/bali-digital-notary/v/2.1.2)
  * Removed the redundant directory in the S3 bucket paths.
 
