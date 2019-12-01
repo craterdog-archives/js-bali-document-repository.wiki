@@ -17,7 +17,7 @@ include:
 The following UML class diagram shows the details of each function provided by the repository API.
 ![Interface](docs/images/DocumentRepositoryInterface.png)
 
-A more detailed discussion of each function in the API follows.
+The following provides a more detailed discussion of each function in the API.
  * **`citationExists`** - This function checks to see whether or not there is a citation associated
 with the specified name in the repository.
  * **`fetchCitation`** - This function returns the citation associated with the specified name from
