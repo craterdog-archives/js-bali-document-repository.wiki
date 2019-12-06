@@ -1,24 +1,28 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
-### [Version 2.2.0](https://www.npmjs.com/package/bali-digital-notary/v/2.2.0)
+### [Version 2.3.0](https://www.npmjs.com/package/bali-document-repository/v/2.3.0)
+ * Refactored the directory structure a bit.
+ * Fixed several bugs in the exception handling blocks.
+
+### [Version 2.2.0](https://www.npmjs.com/package/bali-document-repository/v/2.2.0)
  * Completely refactored this project to reduce redundant code and validation checks.
  * Added a `version` parameter to most API calls to make them better integrated with the
 Bali element types.
 
-### [Version 2.1.3](https://www.npmjs.com/package/bali-digital-notary/v/2.1.3)
+### [Version 2.1.3](https://www.npmjs.com/package/bali-document-repository/v/2.1.3)
  * Fixed semantic issues with the HTTP methods for the queue operations.
 
-### [Version 2.1.2](https://www.npmjs.com/package/bali-digital-notary/v/2.1.2)
+### [Version 2.1.2](https://www.npmjs.com/package/bali-document-repository/v/2.1.2)
  * Removed the redundant directory in the S3 bucket paths.
 
-### [Version 2.1.1](https://www.npmjs.com/package/bali-digital-notary/v/2.1.1)
+### [Version 2.1.1](https://www.npmjs.com/package/bali-document-repository/v/2.1.1)
  * Incorporated bug fixes from `bali-component-framework` and `bali-digital-notary`.
 
-### [Version 2.1.0](https://www.npmjs.com/package/bali-digital-notary/v/2.1.0)
+### [Version 2.1.0](https://www.npmjs.com/package/bali-document-repository/v/2.1.0)
  * Updated the dependency on the `bali-component-framework` project to `v2.2.2`.
  * Updated the dependency on the `bali-digital-notary` project to `v2.3.0`.
 
-### [Version 2.0.0](https://www.npmjs.com/package/bali-digital-notary/v/2.0.0)
+### [Version 2.0.0](https://www.npmjs.com/package/bali-document-repository/v/2.0.0)
  * This is the first release of `v2` of the document repository library. The library is ready
 for general use.
  * It's public interfaces should now be stable, though it is far from bug-free.
