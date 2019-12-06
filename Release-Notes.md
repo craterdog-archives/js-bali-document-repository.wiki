@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.2.0](https://www.npmjs.com/package/bali-digital-notary/v/2.2.0)
+ * Completely refactored this project to reduce redundant code and validation checks.
+ * Added a `version` parameter to most API calls to make them better integrated with the
+Bali element types.
+
 ### [Version 2.1.3](https://www.npmjs.com/package/bali-digital-notary/v/2.1.3)
  * Fixed semantic issues with the HTTP methods for the queue operations.
 
