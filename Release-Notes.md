@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.4.0](https://www.npmjs.com/package/bali-document-repository/v/2.4.0)
+ * Added support for the digital notary that includes an `$account` attribute in each notarized
+document.
+
 ### [Version 2.3.0](https://www.npmjs.com/package/bali-document-repository/v/2.3.0)
  * Refactored the directory structure a bit.
  * Fixed several bugs in the exception handling blocks.
