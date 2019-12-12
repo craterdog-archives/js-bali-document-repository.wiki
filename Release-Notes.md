@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.4.1](https://www.npmjs.com/package/bali-document-repository/v/2.4.1)
+ * Updated the dependency on the `bali-component-framework` to `v2.3.1`.
+ * Updated the dependency on the `bali-digital-notary` to `v2.5.1`.
+
 ### [Version 2.4.0](https://www.npmjs.com/package/bali-document-repository/v/2.4.0)
  * Added support for the digital notary that includes an `$account` attribute in each notarized
 document.
