@@ -1,5 +1,20 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+
+commit c439680660d28a9d52dc627bffeb7358b0f61f19
+Author: Derk Norton <derk.norton@gmail.com>
+Date:   Sat Dec 14 18:14:03 2019 -0700
+
+
+
+### [Version 2.5.0](https://www.npmjs.com/package/bali-document-repository/v/2.5.0)
+ * Added static resource retrieval functions to the storage mechanisms.
+ * Renamed the storage mechanism classes to be more consistent.
+ * Updated the dependencies on the `bali-component-framework` and `bali-digital-notary` packages to take
+advantage of the latest bug fixes and features.
+ * Fixed a bug that occurs when a root directory that is missing a "/" at the end of it is passed to the
+local storage mechanism.
+
 ### [Version 2.4.1](https://www.npmjs.com/package/bali-document-repository/v/2.4.1)
  * Updated the dependency on the `bali-component-framework` to `v2.3.1`.
  * Updated the dependency on the `bali-digital-notary` to `v2.5.1`.
