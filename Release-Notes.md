@@ -1,11 +1,7 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
-
-commit c439680660d28a9d52dc627bffeb7358b0f61f19
-Author: Derk Norton <derk.norton@gmail.com>
-Date:   Sat Dec 14 18:14:03 2019 -0700
-
-
+### [Version 2.5.1](https://www.npmjs.com/package/bali-document-repository/v/2.5.1)
+ * Fixed several bugs in new static resource code and added unit tests for testing it.
 
 ### [Version 2.5.0](https://www.npmjs.com/package/bali-document-repository/v/2.5.0)
  * Added static resource retrieval functions to the storage mechanisms.
