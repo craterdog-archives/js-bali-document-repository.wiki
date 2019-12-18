@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.6.0](https://www.npmjs.com/package/bali-document-repository/v/2.5.1)
+ * Changed the delete semantics to return a boolean on whether or not the document was deleted rather
+than the deleted document.
+
 ### [Version 2.5.1](https://www.npmjs.com/package/bali-document-repository/v/2.5.1)
  * Fixed several bugs in new static resource code and added unit tests for testing it.
 
