@@ -1,6 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
-### [Version 2.6.0](https://www.npmjs.com/package/bali-document-repository/v/2.5.1)
+### [Version 2.6.1](https://www.npmjs.com/package/bali-document-repository/v/2.6.1)
+ * Fixed bug in `S3Storage` class that corrupted binary objects stored in S3.
+
+### [Version 2.6.0](https://www.npmjs.com/package/bali-document-repository/v/2.6.0)
  * Changed the delete semantics to return a boolean on whether or not the document was deleted rather
 than the deleted document.
 
