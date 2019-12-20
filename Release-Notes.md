@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.7.0](https://www.npmjs.com/package/bali-document-repository/v/2.7.0)
+ * Forced all static resources to be returned as buffers. Some may contain "utf8" encoded strings.
+
 ### [Version 2.6.1](https://www.npmjs.com/package/bali-document-repository/v/2.6.1)
  * Fixed bug in `S3Storage` class that corrupted binary objects stored in S3.
 
