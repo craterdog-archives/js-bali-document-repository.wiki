@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.8.0](https://www.npmjs.com/package/bali-document-repository/v/2.8.0)
+ * Removed support for static content from the repository service.  The performance was too slow
+and it was better to provide a different service that accessed the static content directly from
+the AWS S3 bucket.
+
 ### [Version 2.7.0](https://www.npmjs.com/package/bali-document-repository/v/2.7.0)
  * Forced all static resources to be returned as buffers. Some may contain "utf8" encoded strings.
 
