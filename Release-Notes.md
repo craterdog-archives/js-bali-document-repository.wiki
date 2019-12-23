@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.8.1](https://www.npmjs.com/package/bali-document-repository/v/2.8.1)
+ * Added missing `Accept: application/bali` header to all requests made by the `RemoteStorage` class.
+
 ### [Version 2.8.0](https://www.npmjs.com/package/bali-document-repository/v/2.8.0)
  * Removed support for static content from the repository service.  The performance was too slow
 and it was better to provide a different service that accessed the static content directly from
