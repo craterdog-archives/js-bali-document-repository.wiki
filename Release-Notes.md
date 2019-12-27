@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.10.0](https://www.npmjs.com/package/bali-document-repository/v/2.10.0)
+ * Simplified the create/save function signatures in the storage classes.
+
 ### [Version 2.8.1](https://www.npmjs.com/package/bali-document-repository/v/2.8.1)
  * Added missing `Accept: application/bali` header to all requests made by the `RemoteStorage` class.
 
