@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.11.0](https://www.npmjs.com/package/bali-document-repository/v/2.11.0)
+ * Updated dependencies on `bali-component-framework` and `bali-digital-notary` projects.
+
 ### [Version 2.10.0](https://www.npmjs.com/package/bali-document-repository/v/2.10.0)
  * Simplified the create/save function signatures in the storage classes.
 
