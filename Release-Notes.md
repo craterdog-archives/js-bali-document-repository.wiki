@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.12.0](https://www.npmjs.com/package/bali-document-repository/v/2.12.0)
+ * Removed the management of "types" from the repository. Types should be stored as regular documents.
+
 ### [Version 2.11.0](https://www.npmjs.com/package/bali-document-repository/v/2.11.0)
  * Updated dependencies on `bali-component-framework` and `bali-digital-notary` projects.
 
