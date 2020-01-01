@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.13.0](https://www.npmjs.com/package/bali-document-repository/v/2.13.0)
+ * Added `queueExists(queue)` and `messageCount(queue)` functions to the document repository API.
+
 ### [Version 2.12.1](https://www.npmjs.com/package/bali-document-repository/v/2.12.1)
  * Fixed bug in `fetchCitation(name)` where an exception was thrown if the citation does not exist.
 
