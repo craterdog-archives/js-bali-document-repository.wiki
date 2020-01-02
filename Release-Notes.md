@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.13.1](https://www.npmjs.com/package/bali-document-repository/v/2.13.1)
+ * Moved semantic checking to repository service to address certificate creation bootstrapping problems.
+
 ### [Version 2.13.0](https://www.npmjs.com/package/bali-document-repository/v/2.13.0)
  * Added `queueExists(queue)` and `messageCount(queue)` functions to the document repository API.
 
