@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.14.0](https://www.npmjs.com/package/bali-document-repository/v/2.14.0)
+ * Updated the `storage/RemoteStorage` implementation to match the new repository service protocol.
+
 ### [Version 2.13.1](https://www.npmjs.com/package/bali-document-repository/v/2.13.1)
  * Moved semantic checking to repository service to address certificate creation bootstrapping problems.
 
