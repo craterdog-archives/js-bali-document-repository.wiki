@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.15.0](https://www.npmjs.com/package/bali-document-repository/v/2.15.0)
+ * Updated the dependency on the `bali-digital-notary` package to v2.10.0.
+
 ### [Version 2.14.0](https://www.npmjs.com/package/bali-document-repository/v/2.14.0)
  * Updated the `storage/RemoteStorage` implementation to match the new repository service protocol.
 
