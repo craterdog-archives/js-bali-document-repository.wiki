@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.16.0](https://www.npmjs.com/package/bali-document-repository/v/2.16.0)
+ * Extended the `DocumentRepository` API to return citations on creation of drafts, documents, and messages.
+
 ### [Version 2.15.0](https://www.npmjs.com/package/bali-document-repository/v/2.15.0)
  * Updated the dependency on the `bali-digital-notary` package to v2.10.0.
 
