@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.18.0](https://www.npmjs.com/package/bali-document-repository/v/2.18.0)
+ * Changed `readName(name)` to return the named document rather than the citation to the document.
+
 ### [Version 2.17.0](https://www.npmjs.com/package/bali-document-repository/v/2.17.0)
  * Changed the return status of `204 (no content)` to `200 (ok)` to allow `PUT` methods to return citations.
 
