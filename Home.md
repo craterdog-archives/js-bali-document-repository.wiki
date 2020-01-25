@@ -28,38 +28,38 @@ To whet your appetite, here is a short example of a notarized document that coul
 Bali Document Repository™.
 ```
 [
+    $protocol: v2
+    $timestamp: <2020-01-25T22:52:46.462>
+    $account: #5SWJ7QY74MK21MTWHCBAJVPR1MM90J0L
     $content: [
-        $timestamp: <2019-11-25T20:36:36.124>
+        $timestamp: <2020-01-25T22:52:46.459>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
         $type: /starbucks/types/Transaction/v2.3
-        $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+        $tag: #TXSL54P5R50TC1QF3NKH2CYCK7B1HM9C
         $version: v1
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
-    $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.127>
     $certificate: [
         $protocol: v2
-        $timestamp: <2019-11-25T20:36:36.119>
-        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+        $tag: #62T54VY2SQLFH49JD128VVVDWFSXYRXJ
         $version: v1
         $digest: '
-            MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
-            N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
+            HTLKHFX2M9YGNB9AZWL197MYMG00Z71J8DYKSML2ADWKN9YLM8DW7G9VM6HP
+            QT1MMBJHXQH8M5C5ZDBXHLXH77PP1RYB6GY35V89LS0
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        Z5Y6Z2D608KT4R4MV39KTTH5VFKKLFLKMFJ0NQGRWB567HA0DSNTAA0LGP4C
-        PXRTBBDS379JBVRHBP00V2XFG3MQ71DS38F2KY0X42R
+        TYWKA7YDJBQ1MCX3TM3PHRRFLKSTM0ZT27TRJ0B7K2FAM7V6JQKKF69A3G7L
+        5DK2P8VJ5SJJB68K46RFDKPYXVJ90A8952JHHQPL23R
     '
 ]($type: /bali/notary/Document/v1)
 ```
 
-The document itself is fairly straight forward. It captures the transaction information associated
+The document itself is fairly straightforward. It captures the transaction information associated
 with a payment from a consumer to a merchant. The example has been overly simplified but it gives
 you the types of documents that can be stored in the Bali Document Repository™.
 
