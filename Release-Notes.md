@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.19.0](https://www.npmjs.com/package/bali-document-repository/v/2.19.0)
+ * Changed 'bags' to 'messages' since that is what that part of the API focusses on.
+
 ### [Version 2.18.0](https://www.npmjs.com/package/bali-document-repository/v/2.18.0)
  * Changed `readName(name)` to return the named document rather than the citation to the document.
 
