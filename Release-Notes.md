@@ -1,5 +1,12 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.21.0](https://www.npmjs.com/package/bali-document-repository/v/2.21.0)
+ * Changed message bags to be backed by persistent documents with permissions. Each bag is now identified
+by both a tag and version. Messages are still identified only by their tag since they cannot be versioned.
+
+### [Version 2.20.0](https://www.npmjs.com/package/bali-document-repository/v/2.20.0)
+ * Adjusted the symantics of the PUT and POST methods to match the requirements in the HTTP spec.
+
 ### [Version 2.19.0](https://www.npmjs.com/package/bali-document-repository/v/2.19.0)
  * Changed 'bags' to 'messages' since that is what that part of the API focusses on.
 
