@@ -29,32 +29,32 @@ Bali Document Repository™.
 ```
 [
     $protocol: v2
-    $timestamp: <2020-01-25T22:52:46.462>
-    $account: #5SWJ7QY74MK21MTWHCBAJVPR1MM90J0L
+    $timestamp: <2020-01-28T17:04:09.174>
+    $account: #QSKT1QTJ2FZ5B7F2XSYL7RYWXX2AMRSK
     $content: [
-        $timestamp: <2020-01-25T22:52:46.459>
+        $timestamp: <2020-01-28T17:04:09.171>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
         $type: /starbucks/types/Transaction/v2.3
-        $tag: #TXSL54P5R50TC1QF3NKH2CYCK7B1HM9C
+        $tag: #7544JH021G78LVD8D1CV292ZZWQFD938
         $version: v1
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
     $certificate: [
         $protocol: v2
-        $tag: #62T54VY2SQLFH49JD128VVVDWFSXYRXJ
+        $tag: #W9Q9Z8Z971RPQJ2WFQ0YHZVWPGPZDJ6T
         $version: v1
         $digest: '
-            HTLKHFX2M9YGNB9AZWL197MYMG00Z71J8DYKSML2ADWKN9YLM8DW7G9VM6HP
-            QT1MMBJHXQH8M5C5ZDBXHLXH77PP1RYB6GY35V89LS0
+            K2DHXQVZBB30H2N1091D70219LH6G69BK6T2GW6YBT7TPBYFPSN26W6SMG7S
+            SA10ZBYDN1SSMXZBX1AX08Q93JQ5PQVWCZBWVQ94DBH
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        TYWKA7YDJBQ1MCX3TM3PHRRFLKSTM0ZT27TRJ0B7K2FAM7V6JQKKF69A3G7L
-        5DK2P8VJ5SJJB68K46RFDKPYXVJ90A8952JHHQPL23R
+        XWVVP2ZAG3SJVRX3FS13N9AKDTAH9J3NZ10P23BC432K6HVXZL7BZ27SC779
+        5DXT5GB5HVNWBTCV1GBWY2A5C9YT42F03ZJBH2J2T28
     '
 ]($type: /bali/notary/Document/v1)
 ```
