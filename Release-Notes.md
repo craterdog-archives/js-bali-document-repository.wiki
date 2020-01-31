@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.22.0](https://www.npmjs.com/package/bali-document-repository/v/2.22.0)
+ * Changed API functions to take a `citation` argument instead of a `tag` and `version`.
+ * Refactored the `LocalStorage` and `S3Storage` classes to enforce identical semantics.
+ * Added citation validation to `ValidatedStorage` class.
+
 ### [Version 2.21.0](https://www.npmjs.com/package/bali-document-repository/v/2.21.0)
  * Changed message bags to be backed by persistent documents with permissions. Each bag is now identified
 by both a tag and version. Messages are still identified only by their tag since they cannot be versioned.
