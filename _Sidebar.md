@@ -1,4 +1,5 @@
  * [Project Overview](Home)
  * [Repository API](Repository-API)
+ * [Storage Modules](Storage-Modules)
  * [Code Examples](Code-Examples)
  * [Release Notes](Release-Notes)

@@ -13,7 +13,7 @@ include:
  * **Compiled Types**
  * **Queued Messages**
 
-### Digital Notary Interface
+### Document Repository Interface
 The following UML class diagram shows the details of each function provided by the repository API.
 ![Interface](docs/images/DocumentRepositoryInterface.png)
 
