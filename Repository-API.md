@@ -9,7 +9,7 @@ citations to notarized documents in the _Bali Document Repository™_. The types
 that are supported include:
  * **Draft Documents**
  * **Committed Documents**
- * **Messages**
+ * **Shared Messages**
 
 For detailed information about documents and document citations visit the
 [Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) project.
@@ -85,7 +85,7 @@ exception is thrown.
 
 ### Draft Documents
 Once a document has been _committed_ to the document repository, it cannot be changed or deleted (though
-new versions of the document may be created). Therefore when creating a new document it is useful to
+new _versions_ of the document may be created). Therefore when creating a new document it is useful to
 be able to save a _draft_ of the document to the document repository while you are working on it.
 
 The API functions that deal with draft documents include the following:
@@ -100,8 +100,8 @@ document repository. If the draft document does not exist in the document reposi
 nothing. If the draft document did exist it is returned.
 
 ### Committed Documents
-Documents can be committed to the document repository whether or not a draft of the document exists. Once
-committed to the document repository that version of the document cannot be changed or deleted. When a verion
+Documents can be _committed_ to the document repository whether or not a draft of the document exists. Once
+committed to the document repository that _version_ of the document cannot be changed or deleted. When a version
 of a document is committed to the document repository any draft of the same version of that document is
 **automatically** removed from the document repository.
 
@@ -114,16 +114,17 @@ or nothing if the cited committed document does not exist.
 If the same committed version of the document already exists in the document repository an exception is thrown.
 
 ### Shared Messages
-Traditionally, messages are placed in queues by one set of processes and removed and operated on by another
+Traditionally, _messages_ are placed in queues by one set of processes and removed and operated on by another
 set of processes.  The messages are retrieved in "first in, first out" (FIFO) order. But in a globally
-distributed environment like the Bali Nebula™, the order in which messages are received is somewhat arbitrary
-as is the order in which they are retrieved. So the queue model is not really appropriate for the document
-repository's handling of messages (which themselves are notarized documents).
+distributed environment like the [_Bali Nebula™_](https://github.com/craterdog-bali/aws-bali-nebula), the order
+in which messages are received is somewhat arbitrary as is the order in which they are retrieved. So the queue
+model is not really appropriate for the document repository's handling of messages (which themselves are
+notarized documents).
 
 Instead, the document repository follows the [_Tuple Space_](https://en.wikipedia.org/wiki/Tuple_space) model
 developed by [David Gelernter](https://en.wikipedia.org/wiki/David_Gelernter) in 1986 and extended later with a
-leasing model within [JavaSpaces™](https://en.wikipedia.org/wiki/Tuple_space#JavaSpaces) by [Sun Microsystems](https://en.wikipedia.org/wiki/Sun_Microsystems). What these models call a _space_, the document repository simply
-calls a _bag_. Messages can be put into a bag, and then pulled out in no specific order from the bag.
+leasing model within [JavaSpaces™](https://en.wikipedia.org/wiki/Tuple_space#JavaSpaces) by [Sun Microsystems™](https://en.wikipedia.org/wiki/Sun_Microsystems). What these models call a _space_, the document repository
+simply calls a _bag_. Messages can be put into a bag, and then pulled out from the bag in no specific order.
 
 The beauty of this model becomes apparent when we look at the leasing aspect. When one client _adds_ a message
 to a bag, it becomes available to any other client with the proper permission to access the bag. A client
