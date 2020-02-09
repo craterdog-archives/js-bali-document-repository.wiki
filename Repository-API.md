@@ -1,55 +1,61 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
 ### Document Repository Architecture
-The following diagram shows the architecture of the document repository project.
+The following diagram shows the architecture for the document repository project.
 ![Architecture](docs/images/DocumentRepositoryArchitecture.png)
 
-The _Repository API_ provides a unified interface for managing notarized documents and citations to
-documents in the _Bali Document Repository™_. The types of notarized documents that are supported
-include:
- * **Document Citations**
+The _Repository API_ provides a unified interface for managing notarized documents and named
+citations to notarized documents in the _Bali Document Repository™_. The types of notarized documents
+that are supported include:
  * **Draft Documents**
  * **Committed Documents**
- * **Compiled Types**
- * **Queued Messages**
+ * **Messages**
+
+For detailed information about documents and document citations visit the
+[Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) project.
 
 ### Document Repository Interface
-The following UML class diagram shows the details of each function provided by the repository API.
+The following UML class diagram shows details of the functions defined by the repository API and the
+key parameter types for each function.
 ![Interface](docs/images/DocumentRepositoryInterface.png)
 
+Notice that the `DocumentRepository` class implements the API and uses a `StorageModule` that also
+implements the API for the actual storage of the documents.
+
+### Named Citations
 The following provides a more detailed discussion of each function in the API.
- * **`citationExists`** - This function checks to see whether or not there is a citation associated
+ * **`nameExists`** - This function checks to see whether or not there is a citation associated
 with the specified name in the repository.
- * **`fetchCitation`** - This function returns the citation associated with the specified name from
+ * **`readName`** - This function returns the citation associated with the specified name from
 the repository. If no citation exists, an exception is thrown.
- * **`createCitation`** - This function creates a new association between the specified name and the
+ * **`writeName`** - This function creates a new association between the specified name and the
 specified citation in the repository. If an association between the two already exists, an
 exception is thrown.
+
+### Draft Documents
  * **`draftExists`** - This function checks to see whether or not the specified draft document
 exists in the repository.
- * **`fetchDraft`** - This function retrieves a copy of the specified draft document from the
+ * **`readDraft`** - This function retrieves a copy of the specified draft document from the
 repository. If the draft document does not exist, an exception is thrown.
- * **`saveDraft`** - This function updates the specified draft document in the repository. If the
+ * **`writeDraft`** - This function updates the specified draft document in the repository. If the
  draft document does not yet exist it is created.
  * **`deleteDraft`** - This function deletes the specified draft document from the repository. If
 the draft document does not exist, the function does nothing.
+
+### Committed Documents
  * **`documentExists`** - This function checks to see whether or not the specified document exists
 in the repository.
- * **`fetchDocument`** - This function retrieves a copy of the specified document from the
+ * **`readDocument`** - This function retrieves a copy of the specified document from the
 repository. If the document does not exist, an exception is thrown.
- * **`createDocument`** - This function creates the specified document in the repository. If the
+ * **`writeDocument`** - This function creates the specified document in the repository. If the
  document already exists an exception is thrown.
- * **`typeExists`** - This function checks to see whether or not the specified compiled type exists
-in the repository.
- * **`fetchType`** - This function retrieves a copy of the specified compiled type from the
-repository. If the compiled type does not exist, an exception is thrown.
- * **`createType`** - This function creates the specified compiled type in the repository. If the
- compiled type already exists an exception is thrown.
- * **`queueMessage`** - This function adds the specified message to the specified queue in the
-repository. If the queue does not exist it is created. If this function is called multiple times,
-multiple copies of the message will be added to the queue.
- * **`dequeueMessage`** - This function removes a random message from the specified queue in the
-repository and returns it to the calling program. If the queue is empty or does not exist, then
+
+### Bagged Messages
+ * **`addMessage`** - This function adds the specified message to the specified bag in the
+repository. If the bag does not exist it is created. If this function is called multiple times,
+multiple copies of the message will be added to the bag.
+ * **`borrowMessage`** - This function removes a random message from the specified bag in the
+repository and returns it to the calling program. If the bag is empty or does not exist, then
 nothing is returned.
 
 
