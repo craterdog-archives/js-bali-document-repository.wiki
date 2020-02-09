@@ -129,8 +129,9 @@ simply calls a _bag_. Messages can be put into a bag, and then pulled out from t
 The beauty of this model becomes apparent when we look at the leasing aspect. When one client _adds_ a message
 to a bag, it becomes available to any other client with the proper permission to access the bag. A client
 can then _borrow_ a message from the bag which makes that message no longer available to other clients for a
-period of time defined as the _lease_. The client that borrowed the message can then process it. If the
-processing of the message is successful, that client _deletes_ the message from the bag permanently. If the
+period of time defined as the _lease_. The client that borrowed the message can then process it.
+
+If the processing of the message is successful, that client _deletes_ the message from the bag permanently. If the
 processing fails or the client process terminates unexpectedly, the message is automatically placed back in the
 bag once the lease time expires. If the client that borrowed the message decides not to process it, that client
 may choose to _return_ the message to the bag (modified or otherwise) before the lease expires so that another
