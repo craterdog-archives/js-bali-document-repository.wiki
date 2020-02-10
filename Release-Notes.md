@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.23.0](https://www.npmjs.com/package/bali-document-repository/v/2.23.0)
+ * Extracted the document specific web service engine functionality into a separate class that inherits
+from HTTPEngine.
+ * Converted the message management to use a tuple space model with leases.
+
 ### [Version 2.22.0](https://www.npmjs.com/package/bali-document-repository/v/2.22.0)
  * Changed API functions to take a `citation` argument instead of a `tag` and `version`.
  * Refactored the `LocalStorage` and `S3Storage` classes to enforce identical semantics.
