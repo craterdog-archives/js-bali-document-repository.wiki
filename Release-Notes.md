@@ -1,11 +1,15 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.23.2](https://www.npmjs.com/package/bali-document-repository/v/2.23.2)
+ * Changed the document type for HTTP errors to be `/bali/services/Error/v1` so that the type is displayed
+correctly in a browser.
+
 ### [Version 2.23.1](https://www.npmjs.com/package/bali-document-repository/v/2.23.1)
- * Fixed bug in how the HTTPEngine class determines whether or not the body of the request is a BDN string.
+ * Fixed bug in how the `HTTPEngine` class determines whether or not the body of the request is a BDN string.
 
 ### [Version 2.23.0](https://www.npmjs.com/package/bali-document-repository/v/2.23.0)
  * Extracted the document specific web service engine functionality into a separate class that inherits
-from HTTPEngine.
+from `HTTPEngine`.
  * Converted the message management to use a tuple space model with leases.
 
 ### [Version 2.22.0](https://www.npmjs.com/package/bali-document-repository/v/2.22.0)
