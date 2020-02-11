@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.23.4](https://www.npmjs.com/package/bali-document-repository/v/2.23.4)
+ * Added check for 'accept' header that is not expected so that any browser should work.
+
 ### [Version 2.23.3](https://www.npmjs.com/package/bali-document-repository/v/2.23.3)
  * Fixed bug where HTTP headers with mixed case were not being recognized.
 
