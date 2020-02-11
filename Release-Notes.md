@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.23.1](https://www.npmjs.com/package/bali-document-repository/v/2.23.1)
+ * Fixed bug in how the HTTPEngine class determines whether or not the body of the request is a BDN string.
+
 ### [Version 2.23.0](https://www.npmjs.com/package/bali-document-repository/v/2.23.0)
  * Extracted the document specific web service engine functionality into a separate class that inherits
 from HTTPEngine.
