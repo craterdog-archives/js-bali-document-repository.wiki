@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.23.3](https://www.npmjs.com/package/bali-document-repository/v/2.23.3)
+ * Fixed bug where HTTP headers with mixed case were not being recognized.
+
 ### [Version 2.23.2](https://www.npmjs.com/package/bali-document-repository/v/2.23.2)
  * Changed the document type for HTTP errors to be `/bali/services/Error/v1` so that the type is displayed
 correctly in a browser.
