@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.24.3](https://www.npmjs.com/package/bali-document-repository/v/2.24.3)
+ * Removed unneeded logging statement from service.
+
 ### [Version 2.24.2](https://www.npmjs.com/package/bali-document-repository/v/2.24.2)
  * Changed debug logging level for service output.
 
