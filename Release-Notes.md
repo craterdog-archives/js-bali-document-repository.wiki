@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.24.0](https://www.npmjs.com/package/bali-document-repository/v/2.24.0)
+ * Changed the semantics of the message functions to use a tag to identify a message instead of a citation.
+ * Added check for existing message with the same tag for the `addMessage()` function.
+
 ### [Version 2.23.4](https://www.npmjs.com/package/bali-document-repository/v/2.23.4)
  * Added check for 'accept' header that is not expected so that any browser should work.
 
