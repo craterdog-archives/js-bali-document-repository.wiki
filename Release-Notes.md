@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.24.2](https://www.npmjs.com/package/bali-document-repository/v/2.24.2)
+ * Changed debug logging level for service output.
+
 ### [Version 2.24.1](https://www.npmjs.com/package/bali-document-repository/v/2.24.1)
  * Fixed a bug in the validation of the arguments for the `deleteMessage()` function.
 
