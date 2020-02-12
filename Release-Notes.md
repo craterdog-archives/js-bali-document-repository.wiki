@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.24.1](https://www.npmjs.com/package/bali-document-repository/v/2.24.1)
+ * Fixed a bug in the validation of the arguments for the `deleteMessage()` function.
+
 ### [Version 2.24.0](https://www.npmjs.com/package/bali-document-repository/v/2.24.0)
  * Changed the semantics of the message functions to use a tag to identify a message instead of a citation.
  * Added check for existing message with the same tag for the `addMessage()` function.
