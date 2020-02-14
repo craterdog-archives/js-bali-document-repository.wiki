@@ -145,9 +145,9 @@ cited bag.
  * **`messageCount(bag)`** - This function returns the number of messages are currently available in the
 cited bag.
  * **`addMessage(bag, message)`** - This function adds the specified message to the cited bag in the document
-repository. A unique tag identifying the new message is returned. If the message already exists in the cited
+repository. A unique _tag_ identifying the new message is returned. If the message already exists in the cited
 bag (as an available message or one that is currently being processed), an exception is thrown.
- * **`borrowMessage(bag)`** - This function removes a randomly selected message from the set of available
+ * **`borrowMessage(bag)`** - This function removes a **randomly** selected message from the set of available
 messages in the cited bag and returns it. If the cited bag is empty or does not exist, then nothing is returned.
  * **`returnMessage(bag, message)`** - This function returns the specified message to the cited bag in the
 document repository to make it available again for processing by another client. The function returns whether
