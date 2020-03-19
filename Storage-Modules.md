@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### Repository Storage Architecture
 The following diagram shows the architecture of the repository storage framework.

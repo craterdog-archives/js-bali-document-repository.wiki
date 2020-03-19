@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### [Version 2.24.4](https://www.npmjs.com/package/bali-document-repository/v/2.24.4)
  * Fixed a performance issue with the `ValidatedStorage` class.

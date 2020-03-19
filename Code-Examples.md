@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### Importing the Modules
 The following code shows a typical set of imports for using the _Bali Digital Notary™_ and how to initialize the notary and repository APIs.
