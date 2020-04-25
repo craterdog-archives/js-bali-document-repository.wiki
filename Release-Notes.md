@@ -3,6 +3,9 @@
 ### [Version 2.24.14](https://www.npmjs.com/package/bali-document-repository/v/2.24.14)
  * Updated the dependencies to the latest versions.
 
+### [Version 2.24.13](https://www.npmjs.com/package/bali-document-repository/v/2.24.13)
+ * Updated the dependencies to the latest versions.
+
 ### [Version 2.24.12](https://www.npmjs.com/package/bali-document-repository/v/2.24.12)
  * Updated the dependencies to the latest versions.
 
