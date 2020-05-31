@@ -2,7 +2,7 @@
 
 ### [Version 2.26.0](https://www.npmjs.com/package/bali-document-repository/v/2.26.0)
  * Refactored the `DocumentRepository` separating out the concept of a _document_ from a _contract_
-   (which is a **notarized** document).  This interface now clearly separates the following
+   (which is a **notarized** document).  This interface now clearly separates the following:
    * **document** - a `catalog` that has arbitrary attributes and is parameterized with a `$type`,
      `$tag`, `$version`, `$permissions` and a `$previous` version.
    * **citation** - a `catalog` that acts as a _Merkle pointer_ to a document and has the following
