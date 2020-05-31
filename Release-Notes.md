@@ -9,6 +9,7 @@
      attributes: `$protocol`, `$tag`, `$version` and `$digest`.
    * **contract** - a `catalog` that is a notarized document that has the following attributes:
      `$protocol`, `$timestamp`, `$account`, `$document`, `$certificate` citation and `$signature`.
+
    What were referred to as "documents" are now "contracts", and what were referred to as "draft
    documents" are now "documents".  This makes things much less confusing.
 
