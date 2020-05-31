@@ -1,5 +1,17 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.26.0](https://www.npmjs.com/package/bali-document-repository/v/2.26.0)
+ * Refactored the `DocumentRepository` separating out the concept of a _document_ from a _contract_
+   (which is a **notarized** document).  This interface now clearly separates the following
+   * **document** - a `catalog` that has arbitrary attributes and is parameterized with a `$type`,
+     `$tag`, `$version`, `$permissions` and a `$previous` version.
+   * **citation** - a `catalog` that acts as a _Merkle pointer_ to a document and has the following
+     attributes: `$protocol`, `$tag`, `$version` and `$digest`.
+   * **contract** - a `catalog` that is a notarized document that has the following attributes:
+     `$protocol`, `$timestamp`, `$account`, `$document`, `$certificate` citation and `$signature`.
+   What were referred to as "documents" are now "contracts", and what were referred to as "draft
+   documents" are now "documents".  This makes things much less confusing.
+
 ### [Version 2.25.1](https://www.npmjs.com/package/bali-document-repository/v/2.25.1)
  * Updated the dependencies to the latest versions.
 
