@@ -17,7 +17,7 @@ For detailed information about documents and document citations visit the
 ### Document Repository Interface
 The following UML class diagram shows details of the functions defined by the document repository API
 and the key parameter types for each function.
-![Interface](docs/images/DocumentRepositoryInterface.png)
+![Interface](docs/images/DocumentRepository.jpg)
 
 Notice that the `DocumentRepository` class implements the API and uses a `StorageModule` that also
 implements the API for the actual storage of the documents.

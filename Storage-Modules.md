@@ -2,7 +2,7 @@
 
 ### Repository Storage Architecture
 The following diagram shows the architecture of the repository storage framework.
-![Architecture](docs/images/RepositoryStorageModules.png)
+![Architecture](docs/images/StorageModules.jpg)
 
 Each storage module implements the _Repository API_. They differ in what additional functionality
 they provide and whether or not they delegate the actual storage to another storage module.
