@@ -151,9 +151,9 @@ for the document repository:
  * **discardDocument** - This function discards from the document repository the document cited by
    the specified document citation.  The function returns a result describing whether or not any
    document matching the citation was discarded.
- * **retrieveDocument** - This function retrieves from the document repository the document cited
-   by the specified document citation.  The document is returned as the result, or if the document
-   does not exist, then nothing is returned.
+ * **retrieveDocument** - This function retrieves from the document repository the named or cited
+   document.  The document is returned as the result, or if the document does not exist, then
+   nothing is returned.
  * **commitDocument** - This function digitally notarizes the specified document and saves it as a
    contract in the document repository under the specified name.  Nothing is returned from this
    function.
