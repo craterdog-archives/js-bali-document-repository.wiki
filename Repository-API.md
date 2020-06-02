@@ -4,28 +4,26 @@
 The following diagram shows the architecture for the document repository project.
 ![Architecture](docs/images/DocumentRepositoryArchitecture.png)
 
-The _Repository API_ provides a unified interface for managing notarized documents and named
-citations to notarized documents in the _Bali Document Repository™_. The types of notarized documents
-that are supported include:
- * **Draft Documents**
- * **Committed Documents**
- * **Shared Messages**
+The _Repository API_ provides a unified interface for managing documents and named contracts
+in the _Bali Document Repository™_. The types of documents that are supported include:
+ * **Documents**
+ * **Contracts**
+ * **Messages**
+ * **Events**
 
-For detailed information about documents and document citations visit the
+For detailed information about documents, document citations and notarized contracts visit the
 [Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) project.
 
 ### Document Repository Interface
 The following UML class diagram shows details of the functions defined by the document repository API
 and the key parameter types for each function.
-![Interface](docs/images/DocumentRepository.jpg)
+![DocumentRepository](docs/images/DocumentRepository.jpg)
 
-Notice that the `DocumentRepository` class implements the API and uses a `StorageModule` that also
-implements the API for the actual storage of the documents.
+The `DocumentRepository` class uses a `StorageModule` that handles the actual storage of the documents.
 
-### Named Citations
-Any _committed_ document can be associated with a _named citation_ to that document. The name provides
-context for the document and makes it easier to find. For example, the name `/bali/examples/profile/v1`
-could be associated with the following document citation:
+### Document Citations
+A document may be cited using a _document citation_ which references its unique tag and version number
+along with a digest of the entire contents of the document:
 ```
 [
     $protocol: v2
@@ -37,14 +35,37 @@ could be associated with the following document citation:
     '
 ]($type: /bali/notary/Citation/v1)
 ```
+The digest ensures that the document has not been modified since it was cited. Modifying even a single
+character in the original document will result in a completely different digest.
 
-Nothing in the document citation provides any idea what type of document it actually is:
+### Documents
+The above document citation could refer to a document that looks like this:
+```
+[
+    $name: "Jane Doe"
+    $age: 30
+    $email: <mailto:jane.doe@gmail.com>
+](
+    $type: /bali/examples/Profile/v1
+    $tag: #62R984S73DX8CFS2HCM6VKD6T3MQZXH5
+    $version: v1
+    $permissions: /bali/permissions/private/v1
+    $previous: none
+)
+```
+Each document is parameterized with information about its type, its unique tag and version string, the
+permissions required to access it, and a document citation to a previous version if one exists.
+
+### Notarized Contracts
+Documents can be _committed_ to the document repository as _notarized contracts_. Once committed to the
+document repository that _version_ of the contract cannot be changed or deleted.  The notarized contract
+containing the previous document might look something like this:
 ```
 [
     $protocol: v2
     $timestamp: <2020-02-03T23:49:12.248>
     $account: #ASD8KRRJDXSA7K9LLCVNXLBHW7MMN94R
-    $content: [
+    $document: [
         $name: "Jane Doe"
         $age: 30
         $email: <mailto:jane.doe@gmail.com>
@@ -70,48 +91,11 @@ Nothing in the document citation provides any idea what type of document it actu
     '
 ]($type: /bali/notary/Document/v1)
 ```
-But the name `/bali/examples/profile/v1` tells us that it probably contains a person's profile
-information.
-
-The API functions that deal with named citations and retrieving their cited documents include the following:
- * **`nameExists(name)`** - This function determines whether or not there is a citation associated
-with the specified name in the document repository.
- * **`readName(name)`** - This function retrieves the committed document that is associated with the
-specified named citation, or nothing if the named citation does not exist.
- * **`writeName(name, citation)`** - This function creates a new association between the specified name
-and document citation in the document repository. The cited document must exist and must be a committed
-document (not a draft or message). If the named citation already exists in the document repository, an
-exception is thrown.
-
-### Draft Documents
-Once a document has been _committed_ to the document repository, it cannot be changed or deleted (though
-new _versions_ of the document may be created). Therefore when creating a new document it is useful to
-be able to save a _draft_ of the document to the document repository while you are working on it.
-
-The API functions that deal with draft documents include the following:
- * **`draftExists(citation)`** - This function determines whether or not the cited draft document
-exists in the document repository.
- * **`readDraft(citation)`** - This function retrieves the cited draft document from the document
-repository, or nothing if the cited draft document does not exist.
- * **`writeDraft(draft)`** - This function updates the draft document in the document repository. If the
- draft document does not yet exist it is created. In either case, a citation to the updated draft is returned.
- * **`deleteDraft(citation)`** - This function attempts to delete the cited draft document from the
-document repository. If the draft document does not exist in the document repository, the function does
-nothing. If the draft document did exist it is returned.
-
-### Committed Documents
-Documents can be _committed_ to the document repository whether or not a draft of the document exists. Once
-committed to the document repository that _version_ of the document cannot be changed or deleted. When a version
-of a document is committed to the document repository any draft of the same version of that document is
-**automatically** removed from the document repository.
-
-The API functions that deal with committed documents include the following:
- * **`documentExists(citation)`** - This function determines whether or not the cited document exists
-in the document repository.
- * **`readDocument(citation)`** - This function retrieves the cited document from the document repository,
-or nothing if the cited committed document does not exist.
- * **`writeDocument(document)`** - This function commits the specified document to the document repository.
-If the same committed version of the document already exists in the document repository an exception is thrown.
+The signature parameter is a digital signature of the entire contract that was created using the owner of
+the contract's private notary key.  The certificate parameter is a document citation to the public notary
+certificate that may be used to verify the authenticity of the digital signature.  These two parameters
+ensure that once a contract has been notarized it cannot be modified later on, and the owner of the contract
+cannot claim they did not notarize it.
 
 ### Shared Messages
 Traditionally, _messages_ are placed in queues by one set of processes and removed and operated on by another
@@ -138,21 +122,3 @@ may choose to _return_ the message to the bag (modified or otherwise) before the
 client has a chance to process it.
 
 A bag itself is a committed document that defines the access permissions for that bag.
-
-The API functions that deal with shared messages include the following:
- * **`messageAvailable(bag)`** - This function determines whether or not any messages are available in the
-cited bag.
- * **`messageCount(bag)`** - This function returns the number of messages are currently available in the
-cited bag.
- * **`addMessage(bag, message)`** - This function adds the specified message to the cited bag in the document
-repository. A unique _tag_ identifying the new message is returned. If the message already exists in the cited
-bag (as an available message or one that is currently being processed), an exception is thrown.
- * **`borrowMessage(bag)`** - This function removes a **randomly** selected message from the set of available
-messages in the cited bag and returns it. If the cited bag is empty or does not exist, then nothing is returned.
- * **`returnMessage(bag, message)`** - This function returns the specified message to the cited bag in the
-document repository to make it available again for processing by another client. The function returns whether
-or not the original message was still being processed when the call was made.
- * **`deleteMessage(bag, tag)`** - This function deletes from the cited bag the message specified by the unique
-tag. This cancels any outstanding lease on the message and permanently removes it from the document repository.
-This function returns whether or not the deleted message still existed when the call was made.
-
