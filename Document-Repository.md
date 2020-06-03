@@ -142,27 +142,27 @@ functions defined in the interface to the document repository class.
 #### Document Functions
 The following provides a brief description of each document related function listed in the interface
 for the document repository:
- * **createDocument** - This function creates a new document of the specified type and with the
+ * `createDocument(type, permissions, template)` - This function creates a new document of the specified type and with the
    specified permissions. The specified attributes are used to seed the initial attributes for the
    new document.  The new document is returned as the result.
- * **saveDocument** - This function saves the specified document in the document repository. If a
+ * `saveDocument(document)` - This function saves the specified document in the document repository. If a
    document with the same tag and version string already exists in the repository it is overwritten
    by the specified document.  A citation to the specified document is returned as the result.
- * **discardDocument** - This function discards from the document repository the document cited by
+ * `discardDocument(citation)` - This function discards from the document repository the document cited by
    the specified document citation.  The function returns a result describing whether or not any
    document matching the citation was discarded.
- * **retrieveDocument** - This function retrieves from the document repository the named or cited
+ * `retrieveDocument(nameOrCitation)` - This function retrieves from the document repository the named or cited
    document.  The document is returned as the result, or if the document does not exist, then
    nothing is returned.
- * **commitDocument** - This function digitally notarizes the specified document and saves it as a
+ * `commitDocument(name, document)` - This function digitally notarizes the specified document and saves it as a
    contract in the document repository under the specified name.  Nothing is returned from this
    function.
- * **checkoutDocument** - This function checks out a copy of the contract associated with the
+ * `checkoutDocument(name, level)` - This function checks out a copy of the contract associated with the
    specified name from the document repository.  If a version level is specified, the version
    string of the new document will have been incremented at that level.  Otherwise, the version
    string will have been incremented at the highest level in the current version string.  The new
    document is returned as the result.
- * **retrieveContract** - This function retrieves from the document repository the contract
+ * `retrieveContract(name)` - This function retrieves from the document repository the contract
    associated with the specified name.  The contract is returned as the result, or if the contract
    does not exist, then nothing is returned.
 
@@ -185,24 +185,24 @@ the bag in random order.
 #### Message Functions
 The following provides a brief description of each message related function listed in the interface
 for the document repository:
- * **createBag** - This function creates a new message bag with the specified name and with the
+ * `createBag(name, permissions, capacity, lease)` - This function creates a new message bag with the specified name and with the
    specified permissions for accessing the bag.  The maximum capacity of the bag, and the number of
    seconds before the _lease_ on each retrieved message expires may also be specified.  Nothing is
    returned from this function.
- * **postMessage** - This function posts the specified message to the named message bag.  Once posted,
+ * `postMessage(bag, message)` - This function posts the specified message to the named message bag.  Once posted,
    the message becomes available to other tasks for retrieval and processing.  Nothing is returned
    from this function.
- * **messageCount** - This function returns the current number of messages that are available for
+ * `messageCount(bag)` - This function returns the current number of messages that are available for
    retrieval from the named message bag.
- * **retrieveMessage** - This function retrieves from the named message bag a randomly selected
+ * `retrieveMessage(bag)` - This function retrieves from the named message bag a randomly selected
    message.  The task that retrieved the message then has the number of seconds specified in the
    lease to finish processing the message and either _accept_ it or _reject_ it before the lease
    expires and the message is automatically returned to the bag and made available to other tasks.
- * **acceptMessage** - This function allows a task to let the document repository know that it is
+ * `acceptMessage(message)` - This function allows a task to let the document repository know that it is
    done processing the specified message which it previously retrieved from the repository.  The
    repository will then cancel the lease on the message and permanently remove it from the bag.
    Nothing is returned from this function.
- * **rejectMessage** - This function allows a task to let the document repository know that it was
+ * `rejectMessage(message)` - This function allows a task to let the document repository know that it was
    unable to complete processing of the specified message which it previously retrieved from the
    repository.  The task may have added or updated attributes of the message so a new version of
    the message is placed back in the bag.  The updated message is then available for retrieval.
@@ -211,6 +211,6 @@ for the document repository:
 #### Event Functions
 The following provides a brief description of the event related function listed in the interface
 for the document repository:
- * **publishEvent** - This function publishes to the event notification mechanism within the
+ * `publishEvent(event)` - This function publishes to the event notification mechanism within the
    document repository the specified event.  Any tasks interested in this type of event will be
    notified of it asynchronously.  Nothing is returned from this function.
