@@ -1,14 +1,17 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### Importing the Modules
-The following code shows a typical set of imports for using the _Bali Digital Notary™_ and how to initialize the notary and repository APIs.
+The following code shows a typical set of imports for using the _Bali Digital Notary™_ and how
+to initialize the notary and repository APIs.
 ```
 const debug = 1;  // debug level: [0..3]
 const bali = require('bali-component-framework').api(debug);
 const account = bali.tag();  // new account
 const directory = 'config/';  // for testing purposes only
 const notary = require('bali-digital-notary').test(account, directory, debug);
-const repository = require('bali-document-repository').test(notary, directory, debug);
+const Repository = require('bali-document-repository');
+const storage = Repository.local(notary, directory, debug);
+const repository = Repository.repository(notary, storage, debug);
 ```
 The `debug` level can be set to one of the following values:
  * 0 - no logging to `console.log` or `console.error` will occur
@@ -16,9 +19,9 @@ The `debug` level can be set to one of the following values:
  * 2 - additional validation of arguments passed into the API will occur
  * 3 - detailed information will be logged to `console.log`
 
-Note that the above example uses a **test** version of the digital notary and document repository. The actual
-statements required depends on whether the code resides in a client application or if it is part of a service
-that implements the document repository.
+_Note that the above example uses a **test** version of the digital notary and document repository.
+The actual statements required depends on whether the code resides in a client application or if it
+is part of a service that implements the document repository._
 
 #### Client Application
 When implementing a client application that uses the remote document repository service use the
@@ -31,275 +34,238 @@ const repository = require('bali-document-repository').client(notary, uri, debug
 ```
 
 #### Service Implementation
-When implementing a remote document repository service use something like the following declarations:
+When implementing a remote document repository service use something like the following
+declarations:
 ```
 const configuration = {
     names: 'bali-nebula-names-us-east-1',
-    drafts: 'bali-nebula-drafts-us-east-1',
     documents: 'bali-nebula-documents-us-east-1',
+    contracts: 'bali-nebula-contracts-us-east-1',
     messages: 'bali-nebula-messages-us-east-1'
 };
 const notary = require('bali-digital-notary').service(debug);
 const repository = require('bali-document-repository').service(notary, configuration, debug);
 ```
 
-Note, the AWS buckets listed in this configuration are private. Anyone implementing their own document
-repository service must setup their own AWS environment.
+Note, the AWS buckets listed in this configuration are private. Anyone implementing their own
+document repository service must setup their own AWS environment.
 
 ### Initializing the Digital Notary and Publishing the Public Certificate
-Once the proper imports are done, the _digital notary_ needs to be initialized with a new _private notary key_ and
-its associated _public certificate_ published to the _Bali Nebula™_. The private notary key will be used to _notarize_
-documents. The public certificate is published so that it may be made available to anyone who wants to use it
-to verify the validity of any document notarized using the private notary key.
+Once the proper imports are done, the _digital notary_ needs to be initialized with a new
+_private notary key_ and its associated _notarized public certificate_ must be published to
+the _Bali Nebula™_. The private notary key will be used to _notarize_ documents. The public
+certificate is published so that it may be made available to anyone who wants to use it to
+verify the authenticity of any document notarized using the private notary key.
 ```
-const publicKey = await notary.generateKey();
-const certificate = await notary.notarizeDocument(publicKey);
+var certificate = await notary.generateKey();
+certificate = await notary.notarizeDocument(certificate);
 await notary.activateKey(certificate);
-console.log('certificate: ' + certificate);
+await storage.writeContract(certificate);
 ```
 
 For more details on how the digital notary works and how to use it, see the
 [bali-digital-notary](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) project.
 
-The resulting notarized public certificate is shown below.
-```
-certificate: [
-    $protocol: v2
-    $timestamp: <2020-02-03T23:49:12.102>
-    $account: #ASD8KRRJDXSA7K9LLCVNXLBHW7MMN94R
-    $content: [
-        $publicKey: '9NK64016Y4FFBCSRL3DH466GFKVVFLLS29QTHBJ39Y8KH7NGNJD0'
-        $algorithms: [
-            $digest: "SHA512"
-            $signature: "ED25519"
-        ]
-    ](
-        $type: /bali/notary/Certificate/v1
-        $tag: #11G2L640N174R92V58SQF3JTRP77X5LD
-        $version: v1
-        $permissions: /bali/permissions/public/v1
-        $previous: none
-    )
-    $certificate: none
-    $signature: '
-        QKQ4J0JZL8JBKNQB3MRQ3YL1PJ9H6VFTXYNZLTP3DFPK2SDKB00BRJNTXT19
-        PZV6WBM02LG26V0BZJ4GF2QMZ4K88G7FCAX591VHF10
-    '
-]($type: /bali/notary/Document/v1)
-```
+### Creating a New Document
+Now we are ready to create and commit our own documents to the document repository. We start
+by creating a document using the attributes provided in a template.
 
-We now commit the public certificate to the document repository in the _Bali Nebula™_.
+First, we create a new instance of a document using a JavaScript object containing the attributes
+that define the profile.
 ```
-await repository.writeDocument(certificate);
-```
-Once committed, the document cannot be changed in the repository. New versions of the document, however, may be created
-and committed.
-
-### Creating a Draft Document
-Now we are ready to create and publish our own documents to the document repository. We start by creating a _draft_
-document which can modified at any time.
-
-First, we create a new _catalog_ component using a JavaScript object containing the attributes that define the profile. In this case the content will contain
-profile information about someone famous.
-```
-var profile = bali.catalog({
+var document = bali.instance('/acme/types/Profile/v1', {
     $name: 'Jane Doe',
-    $age: 30,
-    $email: bali.reference('mailto:jane.doe@gmail.com')
-}, {
-    $type: '/bali/examples/Profile/v1',
-    $tag: bali.tag(),  // new random document tag
-    $version: bali.version(),  // initial version of the document (v1)
-    $permissions: '/bali/permissions/private/v1',
-    $previous: bali.pattern.NONE  // no previous version of the document
+    $email: bali.reference('mailto:jane.doe@acme.org')
 });
-```
-The catalog is also _parameterized_ using a second JavaScript object containing standard attributes that are required by all documents that are to be notarized. These include the _type_ of document, the _unique tag_ and _version string_ that identify the document, a named reference to the _permissions_ that define who is allowed to access the document (in this case only the owner), and finally, a citation to the _previous version_ of the document if one exists (in this case it doesn't).
-
-Next, we must notarize the profile information which wraps it in a document containing a _notary seal_ that can be used
-later on to verify the authenticity of the document.
-```
-var draft = await notary.notarizeDocument(profile);
-console.log('draft: ' + draft);
+console.log('document: ' + document);
+console.log();
 ```
 
-The resulting notarized draft document containing the profile information and the notary seal looks something like this:
+The resulting document containing the profile information looks something like this:
 ```
-draft: [
-    $protocol: v2
-    $timestamp: <2020-02-03T23:49:12.248>
-    $account: #ASD8KRRJDXSA7K9LLCVNXLBHW7MMN94R
-    $content: [
-        $name: "Jane Doe"
-        $age: 30
-        $email: <mailto:jane.doe@gmail.com>
-    ](
-        $type: /bali/examples/Profile/v1
-        $tag: #62R984S73DX8CFS2HCM6VKD6T3MQZXH5
-        $version: v1
-        $permissions: /bali/permissions/private/v1
-        $previous: none
-    )
-    $certificate: [
-        $protocol: v2
-        $tag: #11G2L640N174R92V58SQF3JTRP77X5LD
-        $version: v1
-        $digest: '
-            R6YBMTZDW7PJ94D930CPJH774SYJH0YXH7THF5DC963D3MBCAWT44KR9MKX4
-            JB0HNW33NJL891KP2H5HCQH9ZWK1D1A5V2N6WLM6GVR
-        '
-    ]($type: /bali/notary/Citation/v1)
-    $signature: '
-        X687ZXK1568FQL9Z8SXGAKZVWB41Z3VKXCXNC49QJQ0ARXFVHP2FFP7QJZ58
-        XMMNZJWHKWYAQ0SL7Z0Y4BY1JR1S66RX7MHCGLMGY2R
-    '
-]($type: /bali/notary/Document/v1)
+document: [
+    $name: "Jane Doe"
+    $email: <mailto:jane.doe@acme.org>
+](
+    $type: /acme/types/Profile/v1
+    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $version: v1
+    $permissions: /bali/permissions/public/v1
+    $previous: none
+)
 ```
-Notice the `$certificate` and `$signature` attributes at the end of the document. They make up the
-notary seal. The `$certificate` attribute is a document citation to the public certificate that we
-published to the document repository earlier. It can be used to retrieve the public certificate
-from the repository. The `$publicKey` attribute in the certificate can then be used to validate
-the `$signature` attribute which was created using the corresponding private notary key based on
-the bytes that make up the entire document minus the `$signature` attribute. If even a single byte
-gets changed after the document was notarized, the signature will no be valid.
+All documents including this profile are _parameterized_ by standard attributes that are
+required by the document repository. These include the `$type` of the document, the unique
+`$tag` and `$version` string that identify the document, a named reference to the `$permissions`
+that define who is allowed to access the document, and finally, a document citation to the
+`$previous` version of the document if one exists (in this case it doesn't since this is the first
+version).
 
-### Saving the Draft Document to the Repository
+### Saving the Document to the Repository
 
-Once the draft document has been notarized we can save it to the document repository.
+Once the document has been created we can save it to the document repository.
 ```
-var citation = await repository.writeDraft(draft);
+var citation = await repository.saveDocument(document);
 console.log('citation: ' + citation);
+console.log();
 ```
-What gets returned is a _document citation_ to the new draft document that can be used later on to retrieve the draft
-from the document repository.
+A _document citation_ is returned citing the new document in the document repository.  It can be
+used later on to retrieve the document from the repository.
 ```
 citation: [
     $protocol: v2
-    $tag: #62R984S73DX8CFS2HCM6VKD6T3MQZXH5
+    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
     $version: v1
     $digest: '
-        8F9MKQ1K2CDG0RWWYZ7SQTR03457H7PLVMY8XXQJMZ55TGAHV49BF2G77GT4
-        T92CA0GWHHB7QZZYZGVHTF5FWKQJV5QTYC95MAMJ88H
+        840S7VQHCMXYKL0F242FVK234JBD3WD6R3AL46RQJ3B7HDQ93BXYWWJCA821
+        ZFSP54RHJ1H8BKL93QK3W2XPVY5WTAQLZ306H1Y0ZVR
     '
 ]($type: /bali/notary/Citation/v1)
 ```
-Each document citation contains a `$tag` attribute that uniquely identifies the document, a `$version`
-attribute that defines the version number of the document, and a `$digest` attribute that acts as a digital "fingerprint"
-for the contents of the document. The digest is similar to the digital signature except that it does not
-require a private notary key to generate one. This means anyone can generate it and use it to determine if the
-document has been tampered with since it was created.
+Each document citation contains attributes describing the version of the security `$protocol` used
+to create the citation, the unique `$tag` and `$version` string for the cited document, and a
+digital `$digest` (or fingerprint) of the cited document that can be used to verify that the
+document has not been modified or corrupted since it was created. If even a single character in
+the cited document is changed, the digital digest in the document citation will be completely
+different.
 
-### Updating the Draft Document in the Repository
-Once a draft document has been saved to the repository it is simple to retrieve it again using the document
-citation that references it.
+### Retrieving and Updating the Document
+Once a draft document has been saved to the repository it is simple to retrieve it again and
+make updates to it.
 ```
-draft = await repository.readDraft(citation);
-```
-
-We can then update the value of the `$age` attribute and re-notarize the draft document as follows.
-```
-profile = draft.getValue('$content');
-profile.setValue('$age', 29);
-draft = await notary.notarizeDocument(profile);
-console.log('draft: ' + draft);
+document = await repository.retrieveDocument(citation);
+document.setValue('$age', 29);
+console.log('updated document: ' + document);
+console.log();
 ```
 
-The resulting draft document now looks like this.
+The updated document now looks like this.
 ```
-draft: [
-    $protocol: v2
-    $timestamp: <2020-02-03T23:49:12.359>
-    $account: #ASD8KRRJDXSA7K9LLCVNXLBHW7MMN94R
-    $content: [
-        $name: "Jane Doe"
-        $age: 29
-        $email: <mailto:jane.doe@gmail.com>
-    ](
-        $type: /bali/examples/Profile/v1
-        $tag: #62R984S73DX8CFS2HCM6VKD6T3MQZXH5
-        $version: v1
-        $permissions: /bali/permissions/private/v1
-        $previous: none
-    )
-    $certificate: [
-        $protocol: v2
-        $tag: #11G2L640N174R92V58SQF3JTRP77X5LD
-        $version: v1
-        $digest: '
-            R6YBMTZDW7PJ94D930CPJH774SYJH0YXH7THF5DC963D3MBCAWT44KR9MKX4
-            JB0HNW33NJL891KP2H5HCQH9ZWK1D1A5V2N6WLM6GVR
-        '
-    ]($type: /bali/notary/Citation/v1)
-    $signature: '
-        HJH0PAJ85N243QH0MG2CWPW5J5T32NYR9NG9GGBD86D03VKN0XMLDT27B2AC
-        KCK1S11RA3375MNP2V1491WAFVQYV4MQNJC63ZZMY3R
-    '
-]($type: /bali/notary/Document/v1)
-```
-Notice that in addition to the `$age` attribute, the `$timestamp` and `$signature` attributes have changed
-as well.
-
-We now save the updated document to the document repository. This **overwrites** the existing copy of the draft document.
-```
-await repository.writeDraft(draft);
+updated document: [
+    $name: "Jane Doe"
+    $email: <mailto:jane.doe@acme.org>
+    $age: 29
+](
+    $type: /acme/types/Profile/v1
+    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $version: v1
+    $permissions: /bali/permissions/public/v1
+    $previous: none
+)
 ```
 
-### Committing the Document Permanently
-Once we have the draft document the way we want it, we can _commit_ it as a permanent document in the document repository.
+### Committing the Document as a Notarized Contract
+Once we have the document the way we want it, we can _commit_ it to the document repository as a
+digitally notarized _contract_ which cannot be modified or deleted.
 ```
-citation = await repository.writeDocument(draft);
-console.log('citation: ' + citation);
+const name = '/acme/profiles/jane/v1';
+await repository.commitDocument(name, document);
 ```
-Notice the `$signature` attribute for the document citation has changed from its previous value since the content of
-the document changed.
+The notarized contract now resides in the document repository and is associated with the specified
+name.
 
-We can show that a draft of the document no longer exists in the repository as follows.
+It can be retrieved from the repository as follows:
 ```
-const draftExists = await repository.draftExists(citation)
-console.log('draft exists: ' + draftExists);
-```
-And it does not exist.
-
-### Naming a Committed Document
-A document that has been committed to the repository can be given a name that makes it easier to find and retrieve.
-```
-const name = bali.component('/acme/profiles/JaneDoe/v1');
-await repository.writeName(name, citation);
-```
-The name is actually associated with the document citation, but the cited document is what is retrieved.
-```
-document = await repository.readName(name);
+document = await repository.retrieveDocument(name);
 console.log('document: ' + document);
+console.log();
 ```
-The named document is shown below.
+The named document has not changed.
 ```
-document: [
+named document: [
+    $name: "Jane Doe"
+    $email: <mailto:jane.doe@acme.org>
+    $age: 29
+](
+    $type: /acme/types/Profile/v1
+    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $version: v1
+    $permissions: /bali/permissions/public/v1
+    $previous: none
+)
+```
+
+### Checking Out a new Version of the Document
+We can checkout a new version of the document if we want to make changes to it since the current
+version has been committed to the document repository and cannot be changed.  We will make the
+next version of the document `v1.1`.
+```
+const level = 2;  // version level to increment
+document = await repository.checkoutDocument(name, level);
+document.setValue('$age', 30);
+console.log('next version: ' + document);
+console.log();
+```
+
+The next version of the document looks like this:
+```
+next version: [
+    $name: "Jane Doe"
+    $email: <mailto:jane.doe@acme.org>
+    $age: 30
+](
+    $type: /acme/types/Profile/v1
+    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $version: v1.1
+    $permissions: /bali/permissions/public/v1
+    $previous: none
+)
+```
+Notice that in addition to the `$age` attribute and the `$version` string parameter being
+different, the `$previous` version citation now refers to the original document as well.
+
+We can then commit the new version of the document in the same way that we committed the
+original version.
+```
+name = '/acme/profiles/jane/v1.1';
+await repository.commitDocument(name, document);
+```
+Notice that we have incremented the version number in the name as well.  The new version of
+the document has been committed to the document repository.
+
+### Retrieving the Entire Notarized Contract
+Remember that the named document is actually stored within the notarized contract.  The entire
+contract itself can be retrieved from the repository as follows:
+```
+const contract = await repository.retrieveContract(name);
+console.log('contract: ' + contract);
+console.log();
+```
+
+The notarized contract looks like this:
+```
+notarized contract: [
     $protocol: v2
-    $timestamp: <2020-02-03T23:49:12.359>
-    $account: #ASD8KRRJDXSA7K9LLCVNXLBHW7MMN94R
-    $content: [
+    $timestamp: <2020-06-03T23:52:16.214>
+    $account: #PS73AZ210MFDKLS8NRLB5BAX9KNXKLZQ
+    $document: [
         $name: "Jane Doe"
-        $age: 29
-        $email: <mailto:jane.doe@gmail.com>
+        $email: <mailto:jane.doe@acme.org>
+        $age: 30
     ](
-        $type: /bali/examples/Profile/v1
-        $tag: #62R984S73DX8CFS2HCM6VKD6T3MQZXH5
-        $version: v1
-        $permissions: /bali/permissions/private/v1
+        $type: /acme/types/Profile/v1
+        $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+        $version: v1.1
+        $permissions: /bali/permissions/public/v1
         $previous: none
     )
     $certificate: [
         $protocol: v2
-        $tag: #11G2L640N174R92V58SQF3JTRP77X5LD
+        $tag: #KDDLP3NV9RASVH8BSKXVZ94H51DC1K01
         $version: v1
         $digest: '
-            R6YBMTZDW7PJ94D930CPJH774SYJH0YXH7THF5DC963D3MBCAWT44KR9MKX4
-            JB0HNW33NJL891KP2H5HCQH9ZWK1D1A5V2N6WLM6GVR
+            572GR338FXGSHSJ4WRYCRJ60ZGNJC19J7SXD8K97PN789ANJKQ64RQTB1CH2
+            HCZCZTCGP4LLJ0HQ1TS2DTNW66WTVV767KC4RH5077R
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        HJH0PAJ85N243QH0MG2CWPW5J5T32NYR9NG9GGBD86D03VKN0XMLDT27B2AC
-        KCK1S11RA3375MNP2V1491WAFVQYV4MQNJC63ZZMY3R
+        M57KXWRS58M5TRRVLJ0VB4HVWB5T2XC2BWDK6ATQAHTSRA8LGQ5RZLL887TK
+        AMPWSA3CG6GYND4B8Z3Z2GL2SZW2SZVZXCTKZX4MT28
     '
-]($type: /bali/notary/Document/v1)
+]($type: /bali/notary/Contract/v1)
 ```
+Notice that the document containing the profile information has been embedded within a _contract_
+that contains additional information about the `$account` that owns the document, and a digital
+`$signature` that can be used to verify the authenticity of the document using the cited public
+`$certificate`.
+
