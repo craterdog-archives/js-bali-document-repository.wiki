@@ -88,7 +88,7 @@ document: [
     $email: <mailto:jane.doe@acme.org>
 ](
     $type: /acme/types/Profile/v1
-    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
     $version: v1
     $permissions: /bali/permissions/public/v1
     $previous: none
@@ -114,11 +114,11 @@ used later on to retrieve the document from the repository.
 ```
 citation: [
     $protocol: v2
-    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
     $version: v1
     $digest: '
-        840S7VQHCMXYKL0F242FVK234JBD3WD6R3AL46RQJ3B7HDQ93BXYWWJCA821
-        ZFSP54RHJ1H8BKL93QK3W2XPVY5WTAQLZ306H1Y0ZVR
+        1G3DLD7XZAMZ7S68Z21SXSSF0K9Q238LCZ3W67TM0KL36H7BH8J63P7P1M7B
+        BSMJDCL7FY0P65FDFD92MKQC4DH49G46J5ZD92C3DMH
     '
 ]($type: /bali/notary/Citation/v1)
 ```
@@ -147,7 +147,7 @@ updated document: [
     $age: 29
 ](
     $type: /acme/types/Profile/v1
-    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
     $version: v1
     $permissions: /bali/permissions/public/v1
     $previous: none
@@ -178,7 +178,7 @@ named document: [
     $age: 29
 ](
     $type: /acme/types/Profile/v1
-    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
     $version: v1
     $permissions: /bali/permissions/public/v1
     $previous: none
@@ -205,10 +205,18 @@ next version: [
     $age: 30
 ](
     $type: /acme/types/Profile/v1
-    $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+    $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
     $version: v1.1
     $permissions: /bali/permissions/public/v1
-    $previous: none
+    $previous: [
+        $protocol: v2
+        $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
+        $version: v1
+        $digest: '
+            88WKVZPP5M1WGJSB40BPVK94GDTDBQWJNF3ZRX98JF94YSZ1ZT9QS70YTTCC
+            LC2R8J7H13HV8WXD21WK01RBNQA30JJTPCTMWZQC56H
+        '
+    ]($type: /bali/notary/Citation/v1)
 )
 ```
 Notice that in addition to the `$age` attribute and the `$version` string parameter being
@@ -236,31 +244,39 @@ The notarized contract looks like this:
 ```
 notarized contract: [
     $protocol: v2
-    $timestamp: <2020-06-03T23:52:16.214>
-    $account: #PS73AZ210MFDKLS8NRLB5BAX9KNXKLZQ
+    $timestamp: <2020-06-04T00:23:41.953>
+    $account: #1H87ZSZQ6MY9TX1JQBD0MHGN76SNR8HS
     $document: [
         $name: "Jane Doe"
         $email: <mailto:jane.doe@acme.org>
         $age: 30
     ](
         $type: /acme/types/Profile/v1
-        $tag: #1B74KZZ8P6B6TAZ41Z2BGDLNAJMHXCNZ
+        $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
         $version: v1.1
         $permissions: /bali/permissions/public/v1
-        $previous: none
+        $previous: [
+            $protocol: v2
+            $tag: #7HNW7NLGAR2M6KZKH3655KKHW1VZBVWM
+            $version: v1
+            $digest: '
+                88WKVZPP5M1WGJSB40BPVK94GDTDBQWJNF3ZRX98JF94YSZ1ZT9QS70YTTCC
+                LC2R8J7H13HV8WXD21WK01RBNQA30JJTPCTMWZQC56H
+            '
+        ]($type: /bali/notary/Citation/v1)
     )
     $certificate: [
         $protocol: v2
-        $tag: #KDDLP3NV9RASVH8BSKXVZ94H51DC1K01
+        $tag: #BMW5GZD7DBF12S3MT5V25VWRV1NJVASA
         $version: v1
         $digest: '
-            572GR338FXGSHSJ4WRYCRJ60ZGNJC19J7SXD8K97PN789ANJKQ64RQTB1CH2
-            HCZCZTCGP4LLJ0HQ1TS2DTNW66WTVV767KC4RH5077R
+            C8A72T8TMANV2NDCSKB3LVN59N7880PQ45AG59BS56NAK46D6CVXWT407M24
+            17J44SS6CAKF47VMTDVYFB5NHK4SMVXY3G5HNQL1MC8
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        M57KXWRS58M5TRRVLJ0VB4HVWB5T2XC2BWDK6ATQAHTSRA8LGQ5RZLL887TK
-        AMPWSA3CG6GYND4B8Z3Z2GL2SZW2SZVZXCTKZX4MT28
+        QXPNB41J5HQL34AQTQXW6RXHH9GZVN1DJ0G5C0CKMATQCLXCWZYHCFWRBHXX
+        C4L9K19PCCPRRYRRG1HYWRPJPW7JG6RTYQARA1AHK1R
     '
 ]($type: /bali/notary/Contract/v1)
 ```
