@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.27.1](https://www.npmjs.com/package/bali-document-repository/v/2.27.1)
+ * Fixed bug in `DocumentRepository.checkoutDocument()` where the `$previous` parameter for the new document
+   wasn't getting set.
+
 ### [Version 2.27.0](https://www.npmjs.com/package/bali-document-repository/v/2.27.0)
  * Changed `DocumentRepository.retrieveContract(name)` to retrieve the complete contract, and
    `DocumentRepository.retrieveDocument(identifier)` to take either a `Name` or a `Citation` as the `identifier`.
