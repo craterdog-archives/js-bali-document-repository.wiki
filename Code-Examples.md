@@ -4,7 +4,7 @@
 The following code shows a typical set of imports for using the _Bali Digital Notary™_ and how
 to initialize the notary and repository APIs.
 ```
-const debug = 1;  // debug level: [0..3]
+const debug = 1;  // debug level: 0..3
 const bali = require('bali-component-framework').api(debug);
 const account = bali.tag();  // new account
 const directory = 'config/';  // for testing purposes only
@@ -134,7 +134,7 @@ Once a draft document has been saved to the repository it is simple to retrieve 
 make updates to it.
 ```
 document = await repository.retrieveDocument(citation);
-document.setValue('$age', 29);
+document.setAttribute('$age', 29);
 console.log('updated document: ' + document);
 console.log();
 ```
@@ -192,7 +192,7 @@ next version of the document `v1.1`.
 ```
 const level = 2;  // version level to increment
 document = await repository.checkoutDocument(name, level);
-document.setValue('$age', 30);
+document.setAttribute('$age', 30);
 console.log('next version: ' + document);
 console.log();
 ```
