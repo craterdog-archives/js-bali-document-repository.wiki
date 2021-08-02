@@ -19,7 +19,7 @@ is not considered secure and is generally only used for testing purposes.
 
 ### Cached Storage
 The cached storage module maintains a memory based cache in front of another storage module. Only
-named citations and committed documents are cached since they are immutable. If a citation or
+named citations and signed contracts are cached since they are immutable. If a citation or
 document is not in the memory cache, the backend storage module is called to retrieve it and the
 result is cached. When the cache is full, the oldest entry in the cache is deleted before another
 entry is added.
