@@ -86,10 +86,10 @@ updated version of this document might look like this:
 Notice that the `$previous` attribute now contains a document citation to the first version of the
 document.
 
-#### Notarized Contracts
-Documents can be _committed_ to the document repository as _notarized contracts_. Once committed to the
-document repository that _version_ of the contract cannot be changed or deleted.  The notarized contract
-containing the previous document might look something like this:
+#### Signed Contracts
+Documents can be digitally _notarized_ and saved to the document repository as signed _contracts_. Once
+saved in the document repository that _version_ of the signed contract cannot be changed or deleted.  The
+signed contract containing the previous document might look something like this:
 ```
 [
     $protocol: v2
@@ -151,13 +151,13 @@ for the document repository:
  * `discardDocument(citation)` - This function discards from the document repository the document cited by
    the specified document citation.  The function returns a result describing whether or not any
    document matching the citation was discarded.
- * `retrieveDocument(nameOrCitation)` - This function retrieves from the document repository the named or cited
+ * `retrieveDocument(citation)` - This function retrieves from the document repository the cited
    document.  The document is returned as the result, or if the document does not exist, then
    nothing is returned.
- * `commitDocument(name, document)` - This function digitally notarizes the specified document and saves it as a
+ * `signContract(name, document)` - This function digitally notarizes the specified document and saves it as a
    contract in the document repository under the specified name.  Nothing is returned from this
    function.
- * `checkoutDocument(name, level)` - This function checks out a copy of the contract associated with the
+ * `checkoutContract(name, level)` - This function checks out a copy of the contract associated with the
    specified name from the document repository.  If a version level is specified, the version
    string of the new document will have been incremented at that level.  Otherwise, the version
    string will have been incremented at the highest level in the current version string.  The new

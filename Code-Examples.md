@@ -67,7 +67,7 @@ For more details on how the digital notary works and how to use it, see the
 [bali-digital-notary](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) project.
 
 ### Creating a New Document
-Now we are ready to create and commit our own documents to the document repository. We start
+Now we are ready to create and save our own documents to the document repository. We start
 by creating a document using the attributes provided in a template.
 
 First, we create a new instance of a document using a JavaScript object containing the attributes
@@ -130,7 +130,7 @@ the cited document is changed, the digital digest in the document citation will 
 different.
 
 ### Retrieving and Updating the Document
-Once a draft document has been saved to the repository it is simple to retrieve it again and
+Once a draft document has been saved in the repository it is simple to retrieve it again and
 make updates to it.
 ```
 document = await repository.retrieveDocument(citation);
@@ -154,12 +154,12 @@ updated document: [
 )
 ```
 
-### Committing the Document as a Notarized Contract
-Once we have the document the way we want it, we can _commit_ it to the document repository as a
-digitally notarized _contract_ which cannot be modified or deleted.
+### Signing a Contract
+Once we have the document the way we want it, we can digitally _notarize_ it and save it to the document
+repository as a signed _contract_ which cannot be modified or deleted at a later time.
 ```
 const name = '/acme/profiles/jane/v1';
-await repository.commitDocument(name, document);
+await repository.signContract(name, document);
 ```
 The notarized contract now resides in the document repository and is associated with the specified
 name.
@@ -185,13 +185,13 @@ named document: [
 )
 ```
 
-### Checking Out a new Version of the Document
-We can checkout a new version of the document if we want to make changes to it since the current
-version has been committed to the document repository and cannot be changed.  We will make the
-next version of the document `v1.1`.
+### Checking Out a new Version of a Signed Contract
+We can checkout a new version of the signed contract if we want to make changes to it since the current
+version has been digitally notarized and cannot be changed.  We will make the next version of the
+contract `v1.1`.
 ```
 const level = 2;  // version level to increment
-document = await repository.checkoutDocument(name, level);
+document = await repository.checkoutContract(name, level);
 document.setAttribute('$age', 30);
 console.log('next version: ' + document);
 console.log();
@@ -222,14 +222,14 @@ next version: [
 Notice that in addition to the `$age` attribute and the `$version` string parameter being
 different, the `$previous` version citation now refers to the original document as well.
 
-We can then commit the new version of the document in the same way that we committed the
+We can then digitally notarize the new version of the contract in the same way that we signed the
 original version.
 ```
 name = '/acme/profiles/jane/v1.1';
-await repository.commitDocument(name, document);
+await repository.signContract(name, document);
 ```
 Notice that we have incremented the version number in the name as well.  The new version of
-the document has been committed to the document repository.
+the signed contract has been saved in the document repository.
 
 ### Retrieving the Entire Notarized Contract
 Remember that the named document is actually stored within the notarized contract.  The entire
