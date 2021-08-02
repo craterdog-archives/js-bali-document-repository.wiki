@@ -1,5 +1,10 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.32.0](https://www.npmjs.com/package/bali-document-repository/v/2.32.0)
+ * Renamed the `commitDocument` function to `signContract`, and the `checkoutDocument` function to
+   `checkoutContract` to be consistent with other functions in the API.
+ * Restricted the `retrieveDocument` function argument to only allow citations, not names.
+
 ### [Version 2.31.0](https://www.npmjs.com/package/bali-document-repository/v/2.31.0)
  * Updated the dependencies on other bali projects to latest versions.
 
