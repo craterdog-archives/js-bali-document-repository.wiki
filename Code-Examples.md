@@ -75,7 +75,7 @@ that define the profile.
 ```
 var document = bali.instance('/acme/types/Profile/v1', {
     $name: 'Jane Doe',
-    $email: bali.reference('mailto:jane.doe@acme.org')
+    $email: bali.resource('mailto:jane.doe@acme.org')
 });
 console.log('document: ' + document);
 console.log();
