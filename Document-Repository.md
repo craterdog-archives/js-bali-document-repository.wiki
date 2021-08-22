@@ -2,6 +2,7 @@
 
 ### Architecture
 The following diagram shows the architecture for the document repository project.
+
 ![Architecture](docs/images/DocumentRepositoryArchitecture.png)
 
 The _Document Repository_ provides a unified mechanism for managing various types of persistent
@@ -20,6 +21,7 @@ For detailed information about digitally notarized documents (i.e. contracts) vi
 
 ### Interface
 The following UML class diagram provides details interface supported by the document repository.
+
 ![DocumentRepository](docs/images/DocumentRepository.jpg)
 
 The `DocumentRepository` class uses a `StorageModule` to handles the actual storage of the documents. The
