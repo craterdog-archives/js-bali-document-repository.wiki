@@ -6,7 +6,7 @@ defines an API that can be used to store, in the Bali Nebula™ cloud-based oper
 documents that have been notarized using the
 [_Bali Digital Notary™_](https://github.com/craterdog-bali/js-bali-digital-notary/wiki).
 
-![Pyramid](docs/images/Pyramid.png)
+![Pyramid](docs/images/Pyramid.jpg)
 
 This project also provides the following repository classes that implement the API:
  * `CachedRepository` - A memory based version of the repository that can be placed in front of any
