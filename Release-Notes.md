@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.51.0](https://www.npmjs.com/package/bali-document-repository/v/2.51.0)
+ * Made the `HTTPEngine.encodeSuccess()` function into a method.
+
 ### [Version 2.50.0](https://www.npmjs.com/package/bali-document-repository/v/2.50.0)
  * Updated the dependencies to version `v2.74.0` of the `bali-component-framework` project.
 
