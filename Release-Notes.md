@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.62.0](https://www.npmjs.com/package/bali-document-repository/v/2.62.0)
+ * Updated the dependencies to version `v2.85.0` of the `bali-component-framework` project.
+
 ### [Version 2.61.0](https://www.npmjs.com/package/bali-document-repository/v/2.61.0)
  * Updated the dependencies to version `v2.84.0` of the `bali-component-framework` project.
 
